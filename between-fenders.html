@@ -6,389 +6,107 @@
   <title>Car Hauler and Equipment Trailers | Sarnia &amp; SW Ontario | Azuchian's Triumph Trailers</title>
   <meta name="description" content="New 2027 Triumph between-fenders equipment trailers for sale in Sarnia and Leamington, Ontario. Low deck height for easy loading. Safety and delivery included. Call 519-550-4584." />
   <link rel="canonical" href="https://azuchianstriumphtrailers.ca/between-fenders.html" />
-  <link rel="stylesheet" href="css/style.css?v=1396957799" />
+  <link rel="stylesheet" href="css/style.css?v=3176873091" />
   <style>
 
-    /* ── HOME GRID ── */
+    :root { --muted: #a9a9a9; }
     html, body { overflow-x: hidden; max-width: 100%; }
-    .mobile-call-bar { display: none; }
-    .home-header {
-      background: var(--dark);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-    }
-    .home-nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px; padding: 0 1.5rem;
-    }
-    .home-logo {
-      font-size: 1rem; font-weight: 800; color: var(--white);
-      display: flex; align-items: center; gap: .6rem; text-decoration: none;
-    }
-    .home-logo-mark {
-      background: var(--orange); color: var(--white);
-      font-size: .8rem; font-weight: 900; padding: .25rem .5rem;
-      border-radius: 4px; letter-spacing: .04em;
-    }
-    .home-nav-links { display: flex; gap: 1.75rem; align-items: center; }
-    .home-nav-links a {
-      color: var(--muted); font-size: .875rem; font-weight: 600;
-      text-decoration: none; transition: color .15s;
-    }
-    .home-nav-links a:hover { color: var(--white); }
-    .home-nav-links .cta {
-      background: var(--orange); color: var(--white) !important;
-      padding: .4rem .9rem; border-radius: 5px;
-    }
-    .home-nav-links .cta:hover { background: var(--orange2); }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 3rem; }
 
-    /* trust strip — one thin reassurance line for ad visitors */
-    .trust-strip {
-      display: flex; justify-content: center; gap: 2rem;
-      padding: .45rem 1.5rem;
-      background: rgba(232,119,34,.06);
-      border-bottom: 1px solid var(--border);
-      font-size: .75rem; color: var(--muted); white-space: nowrap;
+    /* Category links: plain words, the current one underlined */
+    .cats { display: flex; flex-wrap: wrap; gap: .25rem 1.9rem; padding: .25rem 0 1.25rem; }
+    a.fb-btn {
+      color: var(--muted); font-size: 1rem; text-decoration: none; line-height: 1.5;
+      padding: .35rem 0; border-bottom: 2px solid transparent; transition: color .15s;
     }
-    .trust-strip span { flex-shrink: 0; }
+    a.fb-btn:hover { color: var(--white); }
+    a.fb-btn.active { color: var(--white); font-weight: 600; border-bottom-color: var(--orange); }
+    .price-note { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
 
-    /* filter bar */
-    .filter-bar {
-      border-bottom: 1px solid var(--border);
-      padding: .6rem 1.5rem;
-      display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
-    }
-    .fb-label { font-size: .75rem; color: var(--muted); font-weight: 700;
-      text-transform: uppercase; letter-spacing: .06em; margin-right: .25rem; }
-    .fb-btn {
-      background: none; border: 1px solid var(--border); border-radius: 99px;
-      color: var(--muted); font-size: .8rem; padding: .3rem .85rem;
-      cursor: pointer; transition: all .15s; font-family: inherit;
-    }
-    /* trust strip + filter bar sit here, directly under the sticky header */
-    .home-subbar { background: var(--dark); }
-    .fb-btn:hover { border-color: var(--orange); color: var(--white); }
-    .fb-btn.active { background: var(--orange); border-color: var(--orange); color: var(--white); }
-    a.fb-btn { text-decoration: none; display: inline-block; line-height: 1.4; }
-    /* The page's H1 is present for search engines and screen readers but not shown.
-       Uses the clip technique, NOT display:none - display:none is skipped by screen
-       readers and discounted by search engines, which would defeat the purpose. */
+    /* Read by search engines and screen readers, not shown. The clip technique,
+       NOT display:none, which both of them skip. */
     .sr-only {
       position: absolute; width: 1px; height: 1px;
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    /* Category pages only. The H1 used to be .sr-only here too, which left
-       /dump.html with no visible heading at all - odd for a reader, and it made
-       five near-identical pages that a search engine could only tell apart by the
-       card titles. .cat-head puts the heading back on screen; .cat-copy carries
-       the category's own paragraph.
-       The paragraph sits BELOW the grid on purpose: someone who lands on
-       /dump.html came to look at dump trailers, so the trailers come first and the
-       supporting copy follows. Both are in the HTML either way. */
-    .cat-head { padding: 1.15rem 1.5rem .1rem; }
-    .cat-head h1 {
-      color: var(--white); font-size: 1.35rem; font-weight: 800;
-      letter-spacing: -.02em; line-height: 1.25;
-    }
-    .cat-copy { max-width: 760px; margin: 2.75rem auto .5rem; padding: 0 1.5rem; }
-    .cat-copy p { color: var(--muted); font-size: .95rem; line-height: 1.75; }
-    @media (max-width: 640px) {
-      .cat-head { padding: 1rem 1rem .1rem; }
-      .cat-head h1 { font-size: 1.12rem; }
-      .cat-copy { margin-top: 2rem; padding: 0 1rem; }
-      .cat-copy p { font-size: .9rem; }
-    }
-
-    /* sort bar — only shown on a category view */
-    .sort-bar {
-      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
-      padding: .6rem 1.5rem; border-bottom: 1px solid var(--border);
-    }
-    .sort-label { font-size: .75rem; color: var(--muted); font-weight: 700;
-      text-transform: uppercase; letter-spacing: .06em; margin-right: .25rem; }
+    /* Category pages */
+    .cat-head h1 { color: var(--white); font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin-bottom: .3rem; }
+    .cat-more p { color: var(--muted); font-size: .95rem; line-height: 1.65; max-width: 75ch; margin-bottom: 1.25rem; }
+    .cat-more strong { color: var(--text); font-weight: 600; }
+    .cat-copy { max-width: 75ch; margin-top: 3.5rem; }
+    .cat-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .sort-bar { display: flex; align-items: center; gap: .25rem 1.4rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-size: .95rem; }
+    .sort-label { color: var(--muted); }
     .sort-btn {
-      background: none; border: 1px solid var(--border); border-radius: 99px;
-      color: var(--muted); font-size: .8rem; padding: .3rem .85rem;
-      cursor: pointer; transition: all .15s; font-family: inherit; white-space: nowrap;
+      background: none; border: 0; padding: .35rem 0; cursor: pointer;
+      color: var(--muted); font: inherit; white-space: nowrap;
     }
-    .sort-btn:hover { border-color: var(--orange); color: var(--white); }
-    .sort-btn.active { background: var(--orange); border-color: var(--orange); color: var(--white); }
+    .sort-btn:hover, .sort-btn.active { color: var(--white); }
+    .sort-btn.active { font-weight: 600; }
 
-    /* grid */
-    .trailer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      background: var(--border);
-    }
-    .trailer-card {
-      background: var(--black);
-      display: block; text-decoration: none;
-      position: relative; overflow: hidden;
-      aspect-ratio: 4/3;
-      cursor: pointer;
-    }
-    .trailer-card img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform .4s ease;
-      display: block;
-    }
+    /* Trailers. $attCardSizes in build.ps1 is derived from these column widths. */
+    .trailer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.75rem; }
+    .trailer-card { display: block; text-decoration: none; position: relative; color: var(--text); }
+    .trailer-card img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; }
     .trailer-card-placeholder {
-      width: 100%; height: 100%;
-      background: var(--dark);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3.5rem; color: var(--border);
+      width: 100%; aspect-ratio: 4/3; border-radius: 6px; background: var(--dark);
+      display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: var(--border);
     }
-    .trailer-card:hover img { transform: scale(1.04); }
-    .tc-video-badge {
-      position: absolute; top: .6rem; right: .6rem; z-index: 2;
-      background: var(--orange); color: var(--white);
-      font-size: .68rem; font-weight: 800; letter-spacing: .02em;
-      padding: .3rem .55rem; border-radius: 99px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.4);
-    }
-    .trailer-card-info {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,.60) 50%);
-      padding: 2rem 1rem .9rem;
-      transform: translateY(4px);
-      transition: transform .25s;
-    }
-    .trailer-card:hover .trailer-card-info { transform: translateY(0); }
-    .tc-cat {
-      font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
-      color: var(--orange); margin-bottom: .2rem;
-    }
-    .tc-name {
-      font-size: .9rem; font-weight: 700; color: var(--white);
-      line-height: 1.3; margin-bottom: .3rem;
-    }
-    .tc-sku {
-      font-size: .72rem; color: rgba(255,255,255,.4); margin-bottom: .3rem;
-    }
-    .tc-price {
-      font-size: 1.1rem; font-weight: 900; color: var(--orange);
-    }
-    .tc-inc { font-size: .75rem; line-height: 1.4; color: rgba(255,255,255,.72); font-weight: 500; }
-    .tc-price-note { font-size: .75rem; color: rgba(255,255,255,.45); font-weight: 400; }
+    .tc-name { color: var(--white); font-size: 1.12rem; font-weight: 600; line-height: 1.35; margin-top: .85rem; }
+    .trailer-card:hover .tc-name { color: var(--orange2); }
+    .tc-size { color: var(--muted); font-size: .95rem; }
+    .tc-price { color: var(--white); font-size: 1.12rem; font-weight: 600; margin-top: .2rem; }
+    .grid-message { grid-column: 1/-1; padding: 4rem 0; color: var(--muted); }
 
-    /* empty / loading */
-    .grid-message {
-      grid-column: 1/-1; padding: 5rem 2rem;
-      text-align: center; color: var(--muted); font-size: .95rem;
-    }
+    /* Below the trailers */
+    .more-models { margin: 4rem 0 0; max-width: 75ch; }
+    .more-models h3 { color: var(--white); font-size: 1.15rem; font-weight: 700; margin-bottom: .4rem; }
+    .more-models p { color: var(--muted); line-height: 1.65; }
+    .more-models p strong { color: var(--text); font-weight: 600; }
+    .mm-btn { display: inline-block; color: var(--orange); font-weight: 600; margin-top: .5rem; }
+    .home-info { padding: 3.5rem 0 0; }
+    .home-info h2 { color: var(--white); font-size: 1.15rem; font-weight: 700; margin-bottom: .4rem; }
+    .home-info-lead { color: var(--muted); line-height: 1.65; max-width: 75ch; margin-bottom: 1.75rem; }
+    .home-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem 2rem; }
+    .home-info-grid h3 { color: var(--white); font-size: 1rem; font-weight: 600; margin-bottom: .2rem; }
+    .home-info-grid p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .deal-feature { margin: 0 0 2rem; }
+    .mobile-call-bar { display: none; }
 
-    /* "more models available" call-to-action below the grid */
-    .more-models {
-      text-align: center;
-      max-width: 640px; margin: 2.5rem auto 1rem;
-      padding: 1.75rem 1.5rem;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: var(--dark);
+    @media (max-width: 959px) {
+      .wrap { padding: 0 1.75rem; }
+      .trailer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .more-models h3 {
-      color: var(--white); font-size: 1.15rem; font-weight: 800;
-      margin-bottom: .6rem; letter-spacing: -.01em;
-    }
-    .more-models p { color: var(--muted); font-size: .92rem; line-height: 1.6; margin-bottom: 1.25rem; }
-    .more-models p strong { color: var(--orange); }
-    .mm-btn {
-      display: inline-block; background: var(--orange); color: var(--white);
-      font-size: .95rem; font-weight: 700; padding: .7rem 1.6rem;
-      border-radius: 8px; text-decoration: none; transition: background .15s;
-    }
-    .mm-btn:hover { background: var(--orange2); color: var(--white); }
     @media (max-width: 600px) {
-      .more-models { margin: 1.5rem 1rem; padding: 1.5rem 1.25rem; }
-      .more-models h3 { font-size: 1.05rem; }
-    }
-
-    /* bottom info band — useful buyer/search-engine content, kept below the grid */
-    .home-info {
-      border-top: 1px solid var(--border);
-      background: var(--dark);
-      padding: 2.5rem 1.5rem;
-    }
-    .home-info-inner { max-width: 1000px; margin: 0 auto; }
-    .home-info h2 {
-      color: var(--white); font-size: 1.25rem; font-weight: 800;
-      letter-spacing: -.01em; line-height: 1.3; margin-bottom: .6rem;
-    }
-    .home-info-lead { color: var(--muted); font-size: .92rem; line-height: 1.65; max-width: 760px; margin-bottom: 1.75rem; }
-    .home-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
-    .home-info-grid h3 { color: var(--orange); font-size: .9rem; font-weight: 800; margin-bottom: .35rem; }
-    .home-info-grid p  { color: var(--muted); font-size: .87rem; line-height: 1.55; }
-    @media (max-width: 600px) {
-      .home-info { padding: 2rem 1rem; }
-      .home-info h2 { font-size: 1.1rem; }
-    }
-
-    .home-footer {
-      border-top: 1px solid var(--border);
-      padding: 1.25rem 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: .75rem;
-    }
-    .home-footer p { font-size: .8rem; color: var(--muted); }
-    .home-footer a { color: var(--muted); text-decoration: none; }
-    .home-footer a:hover { color: var(--orange); }
-
-    @media (max-width: 600px) {
-      /* trailers become full-width showcase cards: image on top, details below */
-      .trailer-grid {
-        grid-template-columns: 1fr;
-        gap: .85rem;
-        background: transparent;
-        padding: .85rem;
-      }
-      .trailer-card {
-        aspect-ratio: auto;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        background: var(--dark);
-        box-shadow: 0 2px 10px rgba(0,0,0,.35);
-      }
-      .trailer-card:hover img { transform: none; }
-      .trailer-card img,
-      .trailer-card-placeholder {
-        position: static;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16/10;
-        object-fit: cover;
-      }
-      .trailer-card-info {
-        position: static;
-        background: none;
-        transform: none;
-        padding: .85rem 1rem 1rem;
-      }
-      .tc-cat { font-size: .66rem; margin-bottom: .25rem; }
-      .tc-name { font-size: 1.02rem; color: var(--white); margin-bottom: .15rem; line-height: 1.3; }
-      .tc-sku { color: var(--muted); margin-bottom: .45rem; }
-      .tc-price { font-size: 1.3rem; }
-
-      /* sticky tap-to-call bar */
-      body { padding-bottom: 66px; }
+      .wrap { padding: 0 1.25rem; }
+      .cats { gap: 0 1.4rem; padding-bottom: .75rem; }
+      a.fb-btn, .sort-btn { display: inline-flex; align-items: center; min-height: 44px; }
+      .cat-head h1 { font-size: 1.35rem; }
+      .trailer-grid { grid-template-columns: 1fr; gap: 2.1rem; }
+      .tc-name, .tc-price { font-size: 1.2rem; }
+      body { padding-bottom: 64px; }
       .mobile-call-bar {
-        display: flex; align-items: center; justify-content: center; gap: .5rem;
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
-        background: var(--orange); color: var(--white);
-        padding: 1rem; font-size: 1.05rem; font-weight: 800;
-        text-decoration: none; box-shadow: 0 -4px 16px rgba(0,0,0,.45);
+        display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
+        background: var(--orange); color: var(--black); text-align: center;
+        padding: 1.05rem; font-size: 1.1rem; font-weight: 800; text-decoration: none;
       }
-
-      /* tighten the header so it never overflows the screen */
-      .home-nav { padding: 0 1rem; height: 56px; }
-      .home-logo { font-size: .82rem; gap: .4rem; line-height: 1.15; }
-      .home-logo-mark { font-size: .68rem; padding: .2rem .4rem; }
-      .home-nav-links { gap: .75rem; }
-      .home-nav-links a { font-size: .8rem; }
-      .home-nav-links .cta { padding: .35rem .7rem; white-space: nowrap; }
-
-      /* Financing and About are no longer hidden on phones, so they need real
-         tap targets - they rendered 20.5px tall, well under the 44px floor. */
-      .home-nav-links > a:not(.cta):not(.hdr-call) {
-        display: inline-flex; align-items: center;
-        min-height: 44px; padding: 0 .25rem;
-      }
-
-      /* Trust strip and filter bar WRAP on phones instead of scrolling sideways.
-         They used to be overflow-x:auto with the scrollbar hidden, which scrolls
-         correctly but is indistinguishable from clipped content: at 375px, 213px
-         of the trust strip and 226px of the filter bar sat past the right edge
-         with no affordance at all. The filter bar is real navigation - Deckover
-         and Enclosed were entirely offscreen, and on a category page so was the
-         ACTIVE chip, so a visitor could not see which category they were in.
-         Wrapping is only affordable because .trust-strip and .filter-bar now sit
-         OUTSIDE the sticky <header>, in .home-subbar. Keep them there. */
-      .trust-strip {
-        flex-wrap: wrap; justify-content: center; text-align: center;
-        gap: .2rem .9rem; padding: .45rem 1rem; line-height: 1.35;
-      }
-      .trust-strip span { flex-shrink: 1; }
-
-      .filter-bar {
-        flex-wrap: wrap; align-items: center;
-        gap: .45rem; padding: .55rem 1rem .7rem;
-      }
-      .fb-label { flex-shrink: 0; white-space: nowrap; }
-      .fb-btn, a.fb-btn {
-        display: inline-flex; align-items: center; min-height: 44px;
-        padding: .3rem .8rem; line-height: 1.2; white-space: nowrap;
-      }
-
-      /* the sort bar renders only on the five category pages; same 44px floor */
-      .sort-bar { align-items: center; gap: .45rem; padding: .55rem 1rem .7rem; }
-      .sort-btn {
-        display: inline-flex; align-items: center; min-height: 44px; line-height: 1.2;
-      }
-
-      /* footer stacks and centers */
-      .home-footer { flex-direction: column; text-align: center; gap: .5rem; }
-      .home-footer p { font-size: .75rem; }
     }
   
-    /* the filter buttons are real links on these pages */
-    a.fb-btn { text-decoration: none; display: inline-block; line-height: 1.4; }
-    /* The page's H1 is present for search engines and screen readers but not shown.
-       Uses the clip technique, NOT display:none - display:none is skipped by screen
-       readers and discounted by search engines, which would defeat the purpose. */
-    .sr-only {
-      position: absolute; width: 1px; height: 1px;
-      padding: 0; margin: -1px; overflow: hidden;
-      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-    /* "We can order far more than this" - sits directly under the (hidden) H1 so it is
-       the first thing read on a category whose grid is much shorter than the range. */
-    .cat-more {
-      display: flex; gap: .85rem; align-items: flex-start;
-      max-width: 1100px; margin: 1.25rem auto 0; padding: 1rem 1.15rem;
-      border: 1px solid var(--orange); border-radius: 10px;
-      background: rgba(255,255,255,.03);
-    }
-    .cat-more-i { font-size: 1.35rem; line-height: 1.2; }
-    .cat-more p {
-      margin: 0; color: var(--text);
-      font-size: .93rem; line-height: 1.65;
-    }
-    .cat-more strong { color: var(--orange); }
-    @media (max-width: 760px) {
-      .cat-more { margin: 1rem; padding: .9rem 1rem; }
-      .cat-more p { font-size: .88rem; }
-    }
   </style>
 </head>
 <body style="background:var(--black)">
   <!--BANNER_START--><!--BANNER_END-->
-  <!--SALE_START--><a class="sale-banner" href="tel:5195504584" onclick="typeof adsConversion === &quot;function&quot; &amp;&amp; adsConversion(&quot;call&quot;, &quot;sale-banner&quot;)" aria-label="Ask about our WINTER SALE prices - call 519-550-4584"><span class="sale-ico" aria-hidden="true">&#10052;</span> <span class="sale-msg">Ask about our <span class="sale-hi">WINTER SALE</span> prices</span> <span class="sale-ico" aria-hidden="true">&#10052;</span><span class="sale-phone">&#128222; 519-550-4584</span></a><!--SALE_END-->
+  <!--SALE_START--><!--SALE_END-->
 
-  <header class="home-header">
-    <div class="home-nav">
-      <a href="index.html" class="home-logo">
-        <span class="logo-text">Azuchian's Triumph Trailers</span>
-      </a>
-      <div class="home-nav-links">
-        <a href="triumph-trailers-ontario.html" class="nav-about">Why Triumph</a>
-        <a href="financing.html" class="nav-about">Financing</a>
-        <a href="about.html" class="nav-about">About</a>
-        <a href="contact.html" class="cta">Contact&nbsp;Us</a>
-        <a href="tel:5195504584" class="hdr-call" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')"><span class="hdr-call-icon">&#128222;</span><span class="hdr-call-num">519-550-4584</span></a>
-      </div>
-    </div>
+  <header class="m-header">
+    <a href="index.html" class="m-logo">Azuchian's Triumph Trailers</a>
+    <a href="tel:5195504584" class="m-tel" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">519-550-4584</a>
   </header>
 
-  <div class="home-subbar">
-    <div class="trust-strip">
-      <span>&#127381; New 2027 Triumph Trailers</span>
-      <span>&#128176; Financing Available</span>
-      <span>&#128666; Safety &amp; Delivery Included</span>
-      <span>&#128737;&#65039; 1-Year Structural Warranty</span>
-    </div>
-    <div class="filter-bar">
-      <span class="fb-label">Filter:</span>
+  <main class="wrap">
+    <nav class="cats" aria-label="Trailer types">
       <a class="fb-btn" href="index.html">All</a>
       <a class="fb-btn" href="utility.html">Utility</a>
       <a class="fb-btn" href="dump.html">Dump</a>
@@ -396,93 +114,84 @@
       <a class="fb-btn" href="deckover.html">Deckover</a>
       <a class="fb-btn" href="gooseneck.html">Gooseneck</a>
       <a class="fb-btn" href="enclosed.html">Enclosed</a>
-    </div>
-  </div>
-
-  <main>
+    </nav>
     <div class="cat-head"><h1>Car Hauler and Equipment Trailers for Sale in Southwestern Ontario</h1></div>
+    <p class="price-note">Safety and delivery included. HST extra.</p>
 
 
     <div class="sort-bar" id="sort-bar">
       <span class="sort-label">Sort:</span>
       <button class="sort-btn active" data-sort="default">Featured</button>
-      <button class="sort-btn" data-sort="price-asc">Price: Low to High</button>
-      <button class="sort-btn" data-sort="price-desc">Price: High to Low</button>
+      <button class="sort-btn" data-sort="price-asc">Lowest price</button>
+      <button class="sort-btn" data-sort="price-desc">Highest price</button>
     </div>
 
     <div class="trailer-grid" id="trailer-grid">
         <a class="trailer-card" href="gbch9-1.html" data-price="13639" data-video="1" data-cat="between-fenders">
-          <img src="trailers/GBCH9.1-Between-Fenders/thumbs/main-800w-5b18efab-800x600.jpg" srcset="trailers/GBCH9.1-Between-Fenders/thumbs/main-400w-5b18efab-400x300.jpg 400w, trailers/GBCH9.1-Between-Fenders/thumbs/main-800w-5b18efab-800x600.jpg 800w" sizes="(max-width: 600px) calc(100vw - 29px), (max-width: 841px) 50vw, (max-width: 1122px) 34vw, (max-width: 1403px) 25vw, (max-width: 1684px) 20vw, 330px" width="800" height="600" alt="2027 Triumph TA82x18+2'-8k Equipment Hauler for sale" fetchpriority="high" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
-          <span class="tc-video-badge">&#9654; 3D View</span>
-          <div class="trailer-card-info">
-            <div class="tc-cat">Car and Equipment</div>
-            <div class="tc-name">TA82x18+2'-8k Equipment Hauler</div>
-            <div class="tc-sku">GBCH9.1</div>
-            <div class="tc-price">$13,639 <span class="tc-price-note">+HST</span><div class="tc-inc">Safety and delivery included</div></div>
-          </div>
+          <img src="trailers/GBCH9.1-Between-Fenders/thumbs/main-800w-5b18efab-800x600.jpg" srcset="trailers/GBCH9.1-Between-Fenders/thumbs/main-400w-5b18efab-400x300.jpg 400w, trailers/GBCH9.1-Between-Fenders/thumbs/main-800w-5b18efab-800x600.jpg 800w" sizes="" width="800" height="600" alt="2027 Triumph TA82x18+2'-8k Equipment Hauler for sale" fetchpriority="high" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
+          
+          <div class="tc-name">Equipment hauler</div>
+          <div class="tc-size">82&quot; x 18 + 2 ft, carries 12,245 lb</div>
+          <div class="tc-price">$13,639</div>
         </a>
         <a class="trailer-card" href="gbch9.html" data-price="11271" data-video="1" data-cat="between-fenders">
-          <img src="trailers/GBCH9-Between-Fenders/thumbs/main-800w-953c2398-800x600.jpg" srcset="trailers/GBCH9-Between-Fenders/thumbs/main-400w-953c2398-400x300.jpg 400w, trailers/GBCH9-Between-Fenders/thumbs/main-800w-953c2398-800x600.jpg 800w" sizes="(max-width: 600px) calc(100vw - 29px), (max-width: 841px) 50vw, (max-width: 1122px) 34vw, (max-width: 1403px) 25vw, (max-width: 1684px) 20vw, 330px" width="800" height="600" alt="2027 Triumph TA82x18+2'-7k Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
-          <span class="tc-video-badge">&#9654; 3D View</span>
-          <div class="trailer-card-info">
-            <div class="tc-cat">Car and Equipment</div>
-            <div class="tc-name">TA82x18+2'-7k Equipment Hauler</div>
-            <div class="tc-sku">GBCH9</div>
-            <div class="tc-price">$11,271 <span class="tc-price-note">+HST</span><div class="tc-inc">Safety and delivery included</div></div>
-          </div>
+          <img src="trailers/GBCH9-Between-Fenders/thumbs/main-800w-953c2398-800x600.jpg" srcset="trailers/GBCH9-Between-Fenders/thumbs/main-400w-953c2398-400x300.jpg 400w, trailers/GBCH9-Between-Fenders/thumbs/main-800w-953c2398-800x600.jpg 800w" sizes="" width="800" height="600" alt="2027 Triumph TA82x18+2'-7k Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
+          
+          <div class="tc-name">Equipment hauler</div>
+          <div class="tc-size">82&quot; x 18 + 2 ft, carries 10,605 lb</div>
+          <div class="tc-price">$11,271</div>
         </a>
         <a class="trailer-card" href="gbeh10.html" data-price="16343" data-video="1" data-cat="between-fenders">
-          <img src="trailers/GBEH10-Between-Fenders/thumbs/main-800w-7d20b005-800x600.jpg" srcset="trailers/GBEH10-Between-Fenders/thumbs/main-400w-7d20b005-400x300.jpg 400w, trailers/GBEH10-Between-Fenders/thumbs/main-800w-7d20b005-800x600.jpg 800w" sizes="(max-width: 600px) calc(100vw - 29px), (max-width: 841px) 50vw, (max-width: 1122px) 34vw, (max-width: 1403px) 25vw, (max-width: 1684px) 20vw, 330px" width="800" height="600" alt="2027 Triumph TRIA82x24+2'-7k Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
-          <span class="tc-video-badge">&#9654; 3D View</span>
-          <div class="trailer-card-info">
-            <div class="tc-cat">Car and Equipment</div>
-            <div class="tc-name">TRIA82x24+2'-7k Equipment Hauler</div>
-            <div class="tc-sku">GBEH10</div>
-            <div class="tc-price">$16,343 <span class="tc-price-note">+HST</span><div class="tc-inc">Safety and delivery included</div></div>
-          </div>
+          <img src="trailers/GBEH10-Between-Fenders/thumbs/main-800w-7d20b005-800x600.jpg" srcset="trailers/GBEH10-Between-Fenders/thumbs/main-400w-7d20b005-400x300.jpg 400w, trailers/GBEH10-Between-Fenders/thumbs/main-800w-7d20b005-800x600.jpg 800w" sizes="" width="800" height="600" alt="2027 Triumph TRIA82x24+2'-7k Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
+          
+          <div class="tc-name">Equipment hauler</div>
+          <div class="tc-size">82&quot; x 24 + 2 ft, carries 16,580 lb</div>
+          <div class="tc-price">$16,343</div>
         </a>
         <a class="trailer-card" href="ggtch6-1.html" data-price="16271" data-video="1" data-cat="between-fenders">
-          <img src="trailers/GGTCH6.1-Between-Fenders/thumbs/main-800w-433d3880-800x600.jpg" srcset="trailers/GGTCH6.1-Between-Fenders/thumbs/main-400w-433d3880-400x300.jpg 400w, trailers/GGTCH6.1-Between-Fenders/thumbs/main-800w-433d3880-800x600.jpg 800w" sizes="(max-width: 600px) calc(100vw - 29px), (max-width: 841px) 50vw, (max-width: 1122px) 34vw, (max-width: 1403px) 25vw, (max-width: 1684px) 20vw, 330px" width="800" height="600" alt="2027 Triumph TA82x6+16'-8k Gravity Tilt Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
-          <span class="tc-video-badge">&#9654; 3D View</span>
-          <div class="trailer-card-info">
-            <div class="tc-cat">Car and Equipment</div>
-            <div class="tc-name">TA82x6+16'-8k Gravity Tilt Equipment Hauler</div>
-            <div class="tc-sku">GGTCH6.1</div>
-            <div class="tc-price">$16,271 <span class="tc-price-note">+HST</span><div class="tc-inc">Safety and delivery included</div></div>
-          </div>
+          <img src="trailers/GGTCH6.1-Between-Fenders/thumbs/main-800w-433d3880-800x600.jpg" srcset="trailers/GGTCH6.1-Between-Fenders/thumbs/main-400w-433d3880-400x300.jpg 400w, trailers/GGTCH6.1-Between-Fenders/thumbs/main-800w-433d3880-800x600.jpg 800w" sizes="" width="800" height="600" alt="2027 Triumph TA82x6+16'-8k Gravity Tilt Equipment Hauler for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
+          
+          <div class="tc-name">Gravity tilt equipment hauler</div>
+          <div class="tc-size">82&quot; x 6 + 16 ft, carries 11,995 lb</div>
+          <div class="tc-price">$16,271</div>
         </a>
         <a class="trailer-card" href="ghteh10.html" data-price="15637" data-video="1" data-cat="between-fenders">
-          <img src="trailers/GHTEH10-Between-Fenders/thumbs/main-800w-1886cc4f-800x600.jpg" srcset="trailers/GHTEH10-Between-Fenders/thumbs/main-400w-1886cc4f-400x300.jpg 400w, trailers/GHTEH10-Between-Fenders/thumbs/main-800w-1886cc4f-800x600.jpg 800w" sizes="(max-width: 600px) calc(100vw - 29px), (max-width: 841px) 50vw, (max-width: 1122px) 34vw, (max-width: 1403px) 25vw, (max-width: 1684px) 20vw, 330px" width="800" height="600" alt="2027 Triumph TA82x20'-7k Dual Cylinder Full Tilt for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
-          <span class="tc-video-badge">&#9654; 3D View</span>
-          <div class="trailer-card-info">
-            <div class="tc-cat">Car and Equipment</div>
-            <div class="tc-name">TA82x20'-7k Dual Cylinder Full Tilt</div>
-            <div class="tc-sku">GHTEH10</div>
-            <div class="tc-price">$15,637 <span class="tc-price-note">+HST</span><div class="tc-inc">Safety and delivery included</div></div>
-          </div>
+          <img src="trailers/GHTEH10-Between-Fenders/thumbs/main-800w-1886cc4f-800x600.jpg" srcset="trailers/GHTEH10-Between-Fenders/thumbs/main-400w-1886cc4f-400x300.jpg 400w, trailers/GHTEH10-Between-Fenders/thumbs/main-800w-1886cc4f-800x600.jpg 800w" sizes="" width="800" height="600" alt="2027 Triumph TA82x20'-7k Dual Cylinder Full Tilt for sale" loading="lazy" onerror="this.outerHTML='<div class=trailer-card-placeholder>&#128668;</div>'">
+          
+          <div class="tc-name">Dual cylinder full tilt</div>
+          <div class="tc-size">82&quot; x 20 ft, carries 10,040 lb</div>
+          <div class="tc-price">$15,637</div>
         </a>
     </div>
 
     <section class="cat-copy">
-      <p>Between-fenders equipment trailers sit the deck down between the wheels, which keeps the load height low and the loading angle shallow &mdash; easier and safer for driving skid steers, tractors, mini excavators and other equipment on and off &mdash; and the same low deck and shallow ramp angle is exactly what makes them straightforward car haulers. Our 2027 Triumph models run 7,000 to 8,000 lb axles with electric brakes and load ratings above 10,000 lbs, including a dual-cylinder full-tilt model that lowers the entire deck to the ground instead of using ramps at all. New units, 1-year structural warranty, financing available, with safety and delivery across southwestern Ontario included in the price.</p>
+      <p>Loading something low or hard to drive up ramps? See the <a href="ggtch6-1.html">Triumph gravity tilt trailer</a>. Between-fenders equipment trailers sit the deck down between the wheels, which keeps the load height low and the loading angle shallow &mdash; easier and safer for driving skid steers, tractors, mini excavators and other equipment on and off &mdash; and the same low deck and shallow ramp angle is exactly what makes them straightforward car haulers. Our 2027 Triumph models run 7,000 to 8,000 lb axles with electric brakes and load ratings above 10,000 lbs, including a dual-cylinder full-tilt model that lowers the entire deck to the ground instead of using ramps at all. New units, 1-year structural warranty, financing available, with safety and delivery across southwestern Ontario included in the price.</p>
     </section>
 
     <div class="more-models">
       <h3>Don't see the size you need?</h3>
       <p>We have <strong>30+ trailer models</strong> available to order beyond what's shown here. Tell us what you're hauling and we'll match you to the right trailer.</p>
-      <a href="tel:5195504584" class="mm-btn" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">&#128222; Call 519-550-4584</a>
+      <a href="tel:5195504584" class="mm-btn" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">Call 519-550-4584</a>
     </div>
   </main>
 
-  <footer class="home-footer">
-    <p><a href="tel:5195504584">519-550-4584</a> &nbsp;&middot;&nbsp; We deliver &mdash; no yard to drive to &nbsp;&middot;&nbsp; Serving Sarnia, Leamington &amp; SW Ontario to the US border &nbsp;&middot;&nbsp; <a href="financing.html">Financing</a> &nbsp;&middot;&nbsp; <a href="triumph-trailers-ontario.html">About Triumph Trailers</a> &nbsp;&middot;&nbsp; <a href="faq.html">FAQ</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/azuchians.triumph.trailers/" target="_blank" rel="noopener">Instagram</a></p>
-    <p>Azuchian's Triumph Trailers &copy; 2027 &nbsp;&middot;&nbsp; Prices + HST, safety and delivery included</p>
+  <footer class="m-footer">
+    <nav aria-label="More pages">
+      <a href="financing.html">Financing</a>
+      <a href="faq.html">Delivery and FAQ</a>
+      <a href="triumph-trailers-ontario.html">Why Triumph</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://www.instagram.com/azuchians.triumph.trailers/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p>Azuchian's Triumph Trailers &copy; 2027. We deliver to Sarnia, Leamington and southwestern Ontario to the US border. No yard to drive to.</p>
   </footer>
 
-  <a href="tel:5195504584" class="mobile-call-bar" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">&#128222; Call 519-550-4584</a>
+  <a href="tel:5195504584" class="mobile-call-bar" onclick="typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">Call 519-550-4584</a>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Car Hauler and Equipment Trailers for Sale in Southwestern Ontario","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"2027 Triumph Equipment Hauler Trailer TA82x18+2'-8k","sku":"GBCH9.1","image":"https://azuchianstriumphtrailers.ca/trailers/GBCH9.1-Between-Fenders/main.jpg","url":"https://azuchianstriumphtrailers.ca/gbch9-1.html","description":"New 2027 Triumph Equipment Hauler Trailer TA82x18+2'-8k for sale. Safety and delivery across southwestern Ontario included. Financing available.","brand":{"@type":"Brand","name":"Triumph"},"offers":{"@type":"Offer","price":"13639","priceCurrency":"CAD","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@type":"AutoDealer","name":"Azuchian's Triumph Trailers","telephone":"+1-519-550-4584","areaServed":"Southwestern Ontario"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"2027 Triumph Equipment Hauler Trailer TA82x18+2'-7k","sku":"GBCH9","image":"https://azuchianstriumphtrailers.ca/trailers/GBCH9-Between-Fenders/main.jpg","url":"https://azuchianstriumphtrailers.ca/gbch9.html","description":"New 2027 Triumph Equipment Hauler Trailer TA82x18+2'-7k for sale. Safety and delivery across southwestern Ontario included. Financing available.","brand":{"@type":"Brand","name":"Triumph"},"offers":{"@type":"Offer","price":"11271","priceCurrency":"CAD","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@type":"AutoDealer","name":"Azuchian's Triumph Trailers","telephone":"+1-519-550-4584","areaServed":"Southwestern Ontario"}}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"2027 Triumph Equipment Hauler Trailer TRIA82x24+2'-7k","sku":"GBEH10","image":"https://azuchianstriumphtrailers.ca/trailers/GBEH10-Between-Fenders/main.jpg","url":"https://azuchianstriumphtrailers.ca/gbeh10.html","description":"New 2027 Triumph Equipment Hauler Trailer TRIA82x24+2'-7k for sale. Safety and delivery across southwestern Ontario included. Financing available.","brand":{"@type":"Brand","name":"Triumph"},"offers":{"@type":"Offer","price":"16343","priceCurrency":"CAD","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@type":"AutoDealer","name":"Azuchian's Triumph Trailers","telephone":"+1-519-550-4584","areaServed":"Southwestern Ontario"}}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"2027 Triumph Gravity Tilt Equipment Hauler Trailer TA82x6+16'-8k","sku":"GGTCH6.1","image":"https://azuchianstriumphtrailers.ca/trailers/GGTCH6.1-Between-Fenders/main.jpg","url":"https://azuchianstriumphtrailers.ca/ggtch6-1.html","description":"New 2027 Triumph Gravity Tilt Equipment Hauler Trailer TA82x6+16'-8k for sale. Safety and delivery across southwestern Ontario included. Financing available.","brand":{"@type":"Brand","name":"Triumph"},"offers":{"@type":"Offer","price":"16271","priceCurrency":"CAD","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@type":"AutoDealer","name":"Azuchian's Triumph Trailers","telephone":"+1-519-550-4584","areaServed":"Southwestern Ontario"}}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"2027 Triumph Dual Cylinder Full Tilt Trailer TA82x20'-7k","sku":"GHTEH10","image":"https://azuchianstriumphtrailers.ca/trailers/GHTEH10-Between-Fenders/main.jpg","url":"https://azuchianstriumphtrailers.ca/ghteh10.html","description":"New 2027 Triumph Dual Cylinder Full Tilt Trailer TA82x20'-7k for sale. Safety and delivery across southwestern Ontario included. Financing available.","brand":{"@type":"Brand","name":"Triumph"},"offers":{"@type":"Offer","price":"15637","priceCurrency":"CAD","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@type":"AutoDealer","name":"Azuchian's Triumph Trailers","telephone":"+1-519-550-4584","areaServed":"Southwestern Ontario"}}}}]}</script>
-  <script src="ads.js?v=1396957799"></script>
+  <script src="ads.js?v=3176873091"></script>
   <script>
     // Count this category page on the stats dashboard (once per visitor per day).
     if (typeof trackPage === 'function') trackPage('_page_between-fenders', 'Category: between-fenders');

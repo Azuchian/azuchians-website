@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/main.jpg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"https://azuchianstriumphtrailers.ca/ggft2.html#product","url":"https://azuchianstriumphtrailers.ca/ggft2.html","name":"2027 Triumph Gooseneck Deckover Trailer TA102x24\u0027-12k","sku":"GGFT2","mpn":"GGFT2","category":"Deckover Trailers","brand":{"@type":"Brand","name":"Triumph"},"description":"New 2027 Triumph Gooseneck Deckover Trailer for sale at Azuchian\u0027s Triumph Trailers in Sarnia, Ontario. Safety and delivery across southwestern Ontario included in the price. Financing available.","image":["https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%201.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%2010.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%2011.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%202.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%203.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%204.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%205.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%206.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%207.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%208.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/GGFT2-Deckover%209.jpg","https://azuchianstriumphtrailers.ca/trailers/GGFT2-Deckover/main.jpg"],"offers":{"@type":"Offer","@id":"https://azuchianstriumphtrailers.ca/ggft2.html#offer","url":"https://azuchianstriumphtrailers.ca/ggft2.html","price":"35945","priceCurrency":"CAD","itemCondition":"https://schema.org/NewCondition","priceSpecification":{"@type":"UnitPriceSpecification","price":"35945","priceCurrency":"CAD","valueAddedTaxIncluded":false},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CA","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"seller":{"@id":"https://azuchianstriumphtrailers.ca/#dealer"}}},{"@type":"AutoDealer","@id":"https://azuchianstriumphtrailers.ca/#dealer","name":"Azuchian\u0027s Triumph Trailers","url":"https://azuchianstriumphtrailers.ca/","telephone":"+1-519-550-4584","address":{"@type":"PostalAddress","addressLocality":"Sarnia","addressRegion":"ON","addressCountry":"CA"},"areaServed":"Southwestern Ontario"},{"@type":"BreadcrumbList","@id":"https://azuchianstriumphtrailers.ca/ggft2.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"All Trailers","item":"https://azuchianstriumphtrailers.ca/"},{"@type":"ListItem","position":2,"name":"Deckover","item":"https://azuchianstriumphtrailers.ca/deckover.html"},{"@type":"ListItem","position":3,"name":"2027 Triumph Gooseneck Deckover Trailer TA102x24\u0027-12k"}]}]}</script>
   <!--THEAD_END-->
-  <link rel="stylesheet" href="css/style.css?v=1396957799" />
+  <link rel="stylesheet" href="css/style.css?v=3176873091" />
   <style>
     html, body { overflow-x: hidden; max-width: 100%; }
     body { background: var(--black); }
@@ -410,27 +410,68 @@
       .t-name { font-size: 1.3rem; }
       .t-price { font-size: 1.8rem; }
     }
+
+    /* ── MINIMAL LAYOUT ── these come last, so they win over the rules above ── */
+    :root { --muted: #a9a9a9; }
+    .trailer-page { max-width: 1320px; padding: .25rem 3rem 2rem; grid-template-columns: 1.5fr 1fr; gap: .9rem 3.5rem; }
+    .back-btn { grid-column: 1/-1; font-size: .95rem; font-weight: 400; }
+    .gallery { top: 1.5rem; }
+    .gallery-main { border-radius: 6px; }
+    .gallery-thumb { border-width: 0; opacity: .6; transition: opacity .15s; }
+    .gallery-thumb.active, .gallery-thumb:hover { opacity: 1; }
+    .t-name { font-size: 2rem; font-weight: 800; margin-bottom: .3rem; }
+    .t-model { color: var(--muted); margin-bottom: 1.4rem; }
+    .t-price-row { margin-bottom: 0; }
+    .t-price { color: var(--white); font-size: 2.2rem; font-weight: 800; line-height: 1.2; }
+    .t-incl { color: var(--muted); margin-bottom: 1.5rem; }
+    .t-dl { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.75rem; margin-bottom: 1.75rem; }
+    .t-dl dt { color: var(--muted); }
+    .t-dl dd { margin: 0; color: var(--white); }
+    .t-about { color: var(--text); line-height: 1.65; margin-bottom: 1.5rem; }
+    .t-actions { gap: 0; }
+    .t-cta-primary { border-radius: 6px; font-size: 1.1rem; font-weight: 800; padding: 1rem; margin-bottom: .6rem; }
+    .t-more { border-bottom: 1px solid var(--border); }
+    .t-more > summary, .t-row {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px;
+      background: none; border: 0; border-bottom: 0; padding: 0; cursor: pointer; list-style: none;
+      color: var(--text); font: inherit; text-align: left; text-decoration: none;
+    }
+    .t-more > summary::-webkit-details-marker { display: none; }
+    .t-more > summary::after { content: '+'; color: var(--muted); font-size: 1.25rem; }
+    .t-more[open] > summary::after { content: '\2212'; }
+    .t-more > summary:hover, .t-row:hover { color: var(--orange); }
+    a.t-row, button.t-row { border-bottom: 1px solid var(--border); }
+    .t-more .lead-form, .t-more .t-fin-email { padding: .25rem 0 1.25rem; margin: 0; border: 0; }
+    .t-opts { list-style: none; padding: 0 0 1rem; }
+    .t-opts li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .3rem 0; color: var(--muted); }
+    .t-opts li span:last-child { color: var(--text); white-space: nowrap; }
+    .sib-strip { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; margin: 1.5rem 0 0; }
+    .sib-title { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--white); padding: 0 0 .4rem; }
+    .sib-row { padding: .55rem 0; font-size: .95rem; }
+    .sib-self { background: none; }
+    .t-fine { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-top: 1.25rem; }
+    .t-fine a { color: var(--muted); text-decoration: underline; }
+    .fin-phone { display: none; }
+    @media (hover: none), (pointer: coarse) { .fin-phone { display: flex; } .fin-desk { display: none; } }
+    .mobile-bar .mb-call { font-size: 1.1rem; }
+    .mobile-bar .mb-text { background: var(--dark); color: var(--white); padding-left: 1.4rem; padding-right: 1.4rem; font-size: 1rem; }
+    @media (max-width: 959px) { .trailer-page { padding: 0 1.75rem 2rem; gap: .9rem 2.25rem; } }
+    @media (max-width: 820px) { .trailer-page { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .gallery { position: static; } }
+    @media (max-width: 600px) { .trailer-page { padding: 0 1.25rem 1.5rem; } .t-name { font-size: 1.6rem; } .t-price { font-size: 2rem; } }
   </style>
 </head>
 <body>
   <!--BANNER_START--><!--BANNER_END-->
 
-  <header class="t-header">
-    <div class="t-nav">
-      <a href="index.html" class="back-btn">
-        <span class="back-arrow">←</span> All Trailers
-      </a>
-      <a href="index.html" class="t-nav-logo">
-        <span class="logo-text">Azuchian's</span>
-      </a>
-<a href="tel:5195504584" class="hdr-call" onclick="typeof trackEvent === 'function' &amp;&amp; trackEvent('_call_','Call Button'); typeof adsConversion === 'function' &amp;&amp; adsConversion('call')"><span class="hdr-call-icon">&#128222;</span><span class="hdr-call-num">519-550-4584</span></a>
-      <a href="contact.html" class="t-contact-btn">Contact Us</a>
-    </div>
+  <header class="m-header">
+    <a href="index.html" class="m-logo">Azuchian's Triumph Trailers</a>
+    <a href="tel:5195504584" class="m-tel" onclick="typeof trackEvent === 'function' &amp;&amp; trackEvent('_call_','Call Button'); typeof adsConversion === 'function' &amp;&amp; adsConversion('call')">519-550-4584</a>
   </header>
 
   <!--TBODY_START-->
   <div id="page-content" data-sku="GGFT2" data-rendered="GGFT2" data-price="35945">
         <div class="trailer-page">
+          <a href="index.html" class="back-btn">&larr; All trailers</a>
           <div class="gallery">
             <div class="gallery-main" id="gallery-main"><img id="main-img" src="trailers/GGFT2-Deckover/main.jpg" alt="Gooseneck Deckover Trailer TA102x24&#39;-12k" onclick="openLightbox(0)" /></div>
             <div class="gallery-thumbs"><div class="gallery-thumb active" onclick="setMain(0)">
@@ -461,31 +502,29 @@
           </div>
           <div class="trailer-info">
             
-            <div class="t-sku">GGFT2</div>
-            <h1 class="t-name">Gooseneck Deckover Trailer TA102x24'-12k</h1>
+            <h1 class="t-name">Gooseneck deckover trailer</h1>
+            <p class="t-model">102" x 24 ft, tandem axle. Model GGFT2 (TA102x24'-12k)</p>
             
             <div class="t-price-row">
               <span class="t-price">$35,945</span>
 
-              <span class="t-price-note">+ HST</span>
             </div>
-            <div class="t-terms"><div><span class="t-terms-i">&#128666;</span> <strong>Safety and delivery included</strong> in the price, anywhere we serve in southwestern Ontario</div><div><span class="t-terms-i">&#128179;</span> <strong>$1,000 deposit</strong> by e-transfer holds the trailer for you. Balance on delivery.</div></div>
+            <p class="t-incl">+ HST. Safety and delivery included.</p>
             
-            <p class="t-description">🆕 New 2027 Triumph</p><p class="t-description">GGFT2 TA102x24'-12k Galvanized Deckover Tilt Trailer</p><p class="t-description">✅ Safety and delivery included</p><p class="t-description">🌟 Features:<br>Two 12,000 Lbs. axles<br>GVWR: 26,400 lbs.<br>Load Rating: 21,340 lbs.</p><p class="t-description">🛡️ Warranty:<br>Structural: 1 Year<br>Axles: 5 Years<br>Lights: Lifetime</p><p class="t-description">Optional Addons:<br>Winch tracking $995+HST<br>Hydraulic brake upgrade $2,499+HST<br>5th wheel attachment $374+HST<br>Spare tire $324+HST<br>Undermount toolboxes $624+HST<br>Hydraulic jacks $1,618+HST<br>Hutch suspension $1,868+HST<br>Deck on the neck $2,243+HST<br>Wireless remote $312+HST<br>20,000 Lbs. Winch $2,812+HST</p>
+            <dl class="t-dl"><dt>Load rating</dt><dd>21,340 lb</dd><dt>GVWR</dt><dd>26,400 lb</dd><dt>Axles</dt><dd>2 x 12,000 lb</dd><dt>Warranty</dt><dd>1 year structural, 5 years axles, lifetime lights</dd></dl>
             
             
             <div class="t-actions">
               
         <a href="tel:5195504584" class="t-cta t-cta-primary" onclick="trackEvent('_call_','Call Button');typeof adsConversion === 'function' && adsConversion('call')">
-          Call to Inquire &mdash; 519-550-4584
+          Call 519-550-4584
         </a>
-        <a href="https://wa.me/15195504584?text=Hi%2C%20I%20am%20interested%20in%20the%20Gooseneck%20Deckover%20Trailer%20TA102x24%27-12k%20(GGFT2)%20at%20%2435%2C945%20on%20your%20website.%20Is%20it%20available%3F" class="t-cta t-cta-wa" target="_blank" rel="noopener" onclick="trackEvent('_whatsapp_','WhatsApp Button');typeof adsConversion === 'function' && adsConversion('whatsapp')">
-          <span class="t-cta-wa-icon" aria-hidden="true">&#128172;</span> Ask on WhatsApp
+        <a href="https://wa.me/15195504584?text=Hi%2C%20I%20am%20interested%20in%20the%20Gooseneck%20Deckover%20Trailer%20TA102x24%27-12k%20(GGFT2)%20at%20%2435%2C945%20on%20your%20website.%20Is%20it%20available%3F" class="t-row" target="_blank" rel="noopener" onclick="trackEvent('_whatsapp_','WhatsApp Button');typeof adsConversion === 'function' && adsConversion('whatsapp')">
+          Ask on WhatsApp
         </a>
-        <p class="desktop-text-note">Or text us at 519-550-4584 &mdash; we usually reply within the hour.</p>
 
-        <details class="lead-form-wrap">
-          <summary class="lf-summary">Prefer to type? Send a question &rsaquo;</summary>
+        <details class="t-more">
+          <summary>Send a question</summary>
           <form class="lead-form" data-sku="GGFT2" data-trailer="Gooseneck Deckover Trailer TA102x24&#39;-12k" data-price="35945" onsubmit="return submitLead(this)">
             <input class="lf-in" type="text" name="lf-name" placeholder="Your name" autocomplete="name" maxlength="120" />
             <input class="lf-in" type="text" name="lf-contact" placeholder="Phone or email" autocomplete="tel" maxlength="160" />
@@ -494,33 +533,41 @@
             <div class="lf-note"></div>
           </form>
         </details>
-              <button type="button" class="t-cta t-cta-finance" onclick="openFin()">&#128179; Apply for Financing</button>
-              <div class="t-fin-email">
-                <div class="t-fin-title">&#128179; Apply for Financing</div>
+              <button type="button" class="t-row fin-phone" onclick="openFin()">Apply for financing</button>
+              <details class="t-more fin-desk"><summary>Apply for financing</summary><div class="t-fin-email">
                 <p class="t-fin-lead">We&#39;ll pass your application to our financing partner, who will contact you about credit and terms. The email is filled in for you &mdash; just add your details.</p>
                 <p class="t-fin-pick">Send it with:</p>
                 <div class="t-fin-web-row"></div>
                 <a class="t-fin-other" href="mailto:isaak.loewen@yahoo.ca?subject=Financing%20Application%20-%20Gooseneck%20Deckover%20Trailer%20TA102x24&#39;-12k%20(GGFT2)&amp;body=Which%20trailer%3A%20Gooseneck%20Deckover%20Trailer%20TA102x24&#39;-12k%20(GGFT2)%0AName:%0APhone number:%0AAddress:%0AEmail address:%0A">Use another email app</a>
                 <p class="t-fin-direct">Or email us directly: <span class="t-fin-addr">isaak.loewen@yahoo.ca</span></p>
-              </div>
-              <button type="button" class="t-cta t-cta-secondary" id="share-btn" onclick="shareTrailer()">&#128279; Share This Trailer</button>
-              <a href="index.html" class="t-cta t-cta-secondary">&larr; Back to All Trailers</a>
+              </div></details>
+              <details class="t-more"><summary>Options and prices</summary><ul class="t-opts"><li><span>Winch tracking</span><span>$995 + HST</span></li><li><span>Hydraulic brake upgrade</span><span>$2,499 + HST</span></li><li><span>5th wheel attachment</span><span>$374 + HST</span></li><li><span>Spare tire</span><span>$324 + HST</span></li><li><span>Undermount toolboxes</span><span>$624 + HST</span></li><li><span>Hydraulic jacks</span><span>$1,618 + HST</span></li><li><span>Hutch suspension</span><span>$1,868 + HST</span></li><li><span>Deck on the neck</span><span>$2,243 + HST</span></li><li><span>Wireless remote</span><span>$312 + HST</span></li><li><span>20,000 Lbs. Winch</span><span>$2,812 + HST</span></li></ul></details>
+              <button type="button" class="t-row" id="share-btn" onclick="shareTrailer()">Share this trailer</button>
             </div>
-            <p style="margin-top:1.25rem;font-size:.75rem;color:var(--muted);text-align:center">
-              Deposit is non-refundable. Sales are final once delivered. &nbsp;&middot;&nbsp;
-              <a href="faq.html" style="color:var(--muted)">Delivery, lead times &amp; FAQ</a> &nbsp;&middot;&nbsp;
-              <a href="privacy.html" style="color:var(--muted)">Privacy Policy</a>
-            </p>
+            
+            <p class="t-fine">$1,000 deposit by e-transfer holds the trailer and is non-refundable. The balance is due on delivery. Sales are final once delivered. <a href="faq.html">Delivery, lead times and FAQ</a></p>
           </div>
         </div>
   </div>
   <!--TBODY_END-->
 
+  <footer class="m-footer">
+    <nav aria-label="More pages">
+      <a href="financing.html">Financing</a>
+      <a href="faq.html">Delivery and FAQ</a>
+      <a href="triumph-trailers-ontario.html">Why Triumph</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://www.instagram.com/azuchians.triumph.trailers/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p>Azuchian's Triumph Trailers &copy; 2027. We deliver to Sarnia, Leamington and southwestern Ontario to the US border. No yard to drive to.</p>
+  </footer>
+
   <!-- sticky action bar (mobile only) -->
   <div class="mobile-bar">
-    <a href="tel:5195504584" class="mb-call" onclick="trackEvent('_call_','Call Button');typeof adsConversion === 'function' && adsConversion('call')">📞 Call</a>
-    <button type="button" class="mb-text" onclick="openSms()">&#128172; Text</button>
-    <button type="button" class="mb-share" onclick="shareTrailer()">🔗</button>
+    <a href="tel:5195504584" class="mb-call" onclick="trackEvent('_call_','Call Button');typeof adsConversion === 'function' && adsConversion('call')">Call</a>
+    <button type="button" class="mb-text" onclick="openSms()">Text</button>
   </div>
 
   <!-- SMS lead-capture modal -->
@@ -583,8 +630,8 @@
     <button class="lightbox-next" onclick="lightboxNav(1)">›</button>
   </div>
 
-  <script src="ads.js?v=1396957799"></script>
-  <script src="inventory.js?v=1396957799"></script>
+  <script src="ads.js?v=3176873091"></script>
+  <script src="inventory.js?v=3176873091"></script>
   <script>
     let images = [];          // image srcs only (used by the lightbox)
     let media = [];           // ordered gallery items: { type:'video'|'image', src }
@@ -998,7 +1045,7 @@
         + '%0AName:%0APhone number:%0AAddress:%0AEmail address:%0A';
       const finEmailHtml = `
               <div class="t-fin-email">
-                <div class="t-fin-title">&#128179; Apply for Financing</div>
+                <div class="t-fin-title">Apply for financing</div>
                 <p class="t-fin-lead">We&#39;ll pass your application to our financing partner, who will contact you about credit and terms. The email is filled in for you &mdash; just add your details.</p>
                 <p class="t-fin-pick">Send it with:</p>
                 <div class="t-fin-web-row"></div>
@@ -1028,8 +1075,8 @@
             ${thumbsHtml}
           </div>
           <div class="trailer-info">
-            <div class="t-sku">${t.sku}</div>
-            <h1 class="t-name">${t.name}</h1>
+            
+            <h1 class="t-name">${t.plain || t.name}</h1>
             <div class="t-price-row">
               <span class="t-price">$${Number(t.price).toLocaleString()}</span>
               <span class="t-price-note">+ HST</span>
@@ -1040,9 +1087,9 @@
             ${specsHtml}
             <div class="t-actions">
               ${ctaHtml}
-              <button type="button" class="t-cta t-cta-finance" onclick="openFin()">💳 Apply for Financing</button>
+              <button type="button" class="t-cta t-cta-finance" onclick="openFin()">Apply for financing</button>
               ${finEmailHtml}
-              <button type="button" class="t-cta t-cta-secondary" id="share-btn" onclick="shareTrailer()">🔗 Share This Trailer</button>
+              <button type="button" class="t-cta t-cta-secondary" id="share-btn" onclick="shareTrailer()">Share this trailer</button>
               <a href="index.html" class="t-cta t-cta-secondary">← Back to All Trailers</a>
             </div>
             <p style="margin-top:1.25rem;font-size:.75rem;color:var(--muted);text-align:center">

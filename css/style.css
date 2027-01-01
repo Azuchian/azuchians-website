@@ -746,4 +746,23 @@ select option { background: var(--mid); }
   .phone-block  { padding: 1.75rem 1.25rem; }
 }
 
-
+/* ===== MINIMAL LAYOUT (home, category and trailer pages, January 2027) ===== */
+.m-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  max-width: 1320px; margin: 0 auto; padding: 1.6rem 3rem;
+  position: static; background: none; border: 0; box-shadow: none;
+}
+.m-logo, .m-logo:hover { color: var(--white); font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.m-tel { font-size: 1.1rem; font-weight: 600; white-space: nowrap; }
+.m-footer { background: none; border: 0; max-width: 1320px; margin: 4rem auto 0; padding: 0 3rem 2.5rem; font-size: .9rem; }
+.m-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: .6rem; }
+.m-footer nav a { color: var(--text); padding: .35rem 0; }
+.m-footer nav a:hover { color: var(--orange); }
+.m-footer p { color: #a9a9a9; }
+@media (max-width: 959px) { .m-header { padding: 1.4rem 1.75rem; } .m-footer { padding: 0 1.75rem 2rem; } }
+@media (max-width: 600px) {
+  .m-header { padding: 1.1rem 1.25rem .8rem; }
+  .m-tel { display: none; }   /* the orange call bar is always on screen */
+  .m-footer { padding: 0 1.25rem 1.5rem; margin-top: 3rem; }
+  .m-footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+}
