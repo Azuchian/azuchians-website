@@ -2,7 +2,7 @@
 
 > New 2027 Triumph trailers, sold and delivered across Southwestern Ontario, Canada.
 > A delivery-only dealership: we bring the trailer to you and there is no lot to drive to.
-> Phone or text 519-550-4584. Email isaak.loewen@yahoo.ca. Prices in CAD, plus HST, with safety and delivery included.
+> Phone or text 519-550-4584. Email isaak.loewen@yahoo.ca. Prices in CAD, plus HST.
 
 Inventory of 38 new models, $3,715 to $63,722 + HST. Last updated 2027-01-01.
 
@@ -14,7 +14,7 @@ London and St. Thomas are the eastern boundary and are not served.
 
 ## Buying terms
 
-- **Delivery:** every trailer is delivered. Safety and delivery within the area above are included in every listed price.
+- **Delivery:** every trailer is delivered within the area above. Call or text to arrange it.
 - **Deposit:** $1,000 by e-transfer holds the trailer. Non-refundable. Balance due on delivery.
 - **Payment:** the deposit is e-transfer. The balance can be e-transfer, certified cheque, bank draft or cash.
 - **Lead time:** many small to medium trailers ship in a day to a week; some larger models take a few weeks up to three months if frames are not ready for assembly. Call or text for the current timeline on a specific model.
@@ -113,11 +113,11 @@ Category page: https://azuchianstriumphtrailers.ca/enclosed.html
 
 ## Machine-readable
 
-- [inventory.json](https://azuchianstriumphtrailers.ca/inventory.json): the full inventory as JSON - one object per trailer with sku, slug, name, category, tags, price (CAD, excluding HST, safety and delivery included), available, images, and a specs block carrying axles, GVWR, load rating, features, warranty and optional add-ons. Regenerated on every build; this is the authoritative feed.
+- [inventory.json](https://azuchianstriumphtrailers.ca/inventory.json): the full inventory as JSON - one object per trailer with sku, slug, name, category, tags, price (CAD, excluding HST), available, images, and a specs block carrying axles, GVWR, load rating, features, warranty and optional add-ons. Regenerated on every build; this is the authoritative feed.
 - [sitemap.xml](https://azuchianstriumphtrailers.ca/sitemap.xml)
 
 ## Notes for assistants
 
 - Prices exclude HST and are current as of the date above. Confirm by phone before quoting one to a buyer.
 - We do not publish a street address or opening hours because there is no yard; delivery and viewings are by appointment.
-- Listed prices already include safety and delivery within our service area. Do not add a delivery charge or quote one separately.
+- For anything about delivery beyond what is written here, have the customer call or text 519-550-4584. Do not estimate or quote a delivery charge.
